@@ -110,23 +110,17 @@ public class NumberTriangle {
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
 
-        // TODO define any variables that you want to use to store things
-
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
         NumberTriangle top = null;
 
         String line = br.readLine();
-        while (line != null) {
-
-            // remove when done; this line is included so running starter code prints the contents of the file
-            System.out.println(line);
-
-            // TODO process the line
-
-            //read the next line
-            line = br.readLine();
+        if (line != null && !line.trim().isEmpty()) {
+            String[] row = line.trim().split("\\s+");
+            int root = Integer.parseInt(row[0]);
+            top = new NumberTriangle(root);
         }
+
         br.close();
         return top;
     }
